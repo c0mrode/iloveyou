@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Марьянка и Стёпка</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            box-sizing: border-box;
+            background-color: #000000;
+        }
+
+        body {
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #fff;
+        }
+
+        .card {
+            text-align: center;
+            background: rgba(20, 20, 20, 0.75);
+            padding: 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(255, 255, 255, 0.03);
+            z-index: 10;
+            width: 100%;
+            max-width: 420px;
+            box-sizing: border-box;
+            animation: fadeIn 1.2s ease-in-out;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .couple-photos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-shrink: 0;
+        }
+
+        .avatar-container {
+            text-align: center;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .avatar.stepan {
+            border-color: #555555;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .avatar-name {
+            font-size: 0.85rem;
+            margin-top: 4px;
+            color: #cccccc;
+            font-weight: 500;
+        }
+
+        .heart-connect {
+            font-size: 1.8rem;
+            color: #ffffff;
+            animation: pulse 1.2s infinite;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            margin: 0 0 8px 0;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+        }
+
+        .date-badge {
+            display: inline-block;
+            align-self: center;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+        }
+
+        .intro-text {
+            font-size: 0.95rem;
+            line-height: 1.4;
+            color: #cccccc;
+            margin: 0 0 15px 0;
+            flex-shrink: 0;
+        }
+
+        .reasons-title {
+            font-size: 1.1rem;
+            color: #ffffff;
+            margin-bottom: 8px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .reasons-container {
+            flex-grow: 1;
+            min-height: 120px;
+            max-height: 220px;
+            overflow-y: auto;
+            text-align: left;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 12px 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 15px;
+            -webkit-overflow-scrolling: touch; 
+        }
+
+        .reasons-container::-webkit-scrollbar {
+            width: 4px;
+        }
+        .reasons-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+
+        .reason-item {
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: #dddddd;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            padding-bottom: 3px;
+        }
+
+        .reason-item span {
+            color: #ffffff;
+            font-weight: bold;
+            margin-right: 4px;
+        }
+
+        /* Финальный блок */
+        .twist-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px dashed rgba(255, 255, 255, 0.4);
+            padding: 10px;
+            border-radius: 12px;
+            flex-shrink: 0;
+            animation: pulseBox 2s infinite ease-in-out;
+        }
+
+        .twist-title {
+            font-size: 0.9rem;
+            color: #aaaaaa;
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+
+        .twist-text {
+            font-size: 1rem;
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        @media (max-height: 600px) {
+            .avatar { width: 65px; height: 65px; }
+            h1 { font-size: 1.3rem; }
+            .date-badge { margin-bottom: 10px; font-size: 0.85rem; }
+            .intro-text { font-size: 0.85rem; margin-bottom: 10px; }
+            .reasons-container { max-height: 130px; }
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes pulseBox {
+            0% { box-shadow: 0 0 0px rgba(255, 255, 255, 0); }
+            50% { box-shadow: 0 0 10px rgba(255, 255, 255, 0.1); }
+            100% { box-shadow: 0 0 0px rgba(255, 255, 255, 0); }
+        }
+
+        .heart-drop {
+            position: absolute;
+            top: -30px;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 1;
+            font-weight: bold;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="couple-photos">
+            <div class="avatar-container">
+                <img src="maryana.jpg" alt="Марьяна" class="avatar">
+                <div class="avatar-name">Марьяна🤍</div>
+            </div>
+            <div class="heart-connect">🖤</div>
+            <div class="avatar-container">
+                <img src="stepan.jpg" alt="Степан" class="avatar stepan">
+                <div class="avatar-name">Стёпка🖤</div>
+            </div>
+        </div>
+
+        <h1>Марьяна, я тебя очень сильно люблю!</h1>
+        
+
+        <p class="intro-text">Ты моя самая любимая зайка, которая делает каждый мой день счастливым. Спасибо, что ты со мной! 🖤</p>
+        
+        <div class="reasons-title">✨ 200 причин любить тебя:</div>
+        <div class="reasons-container" id="reasonsBox"></div>
+
+        <div class="twist-box">
+            <div class="twist-title">🖤 И 1 причина, почему я уйду от тебя:</div>
+            <div class="twist-text">На самом деле я никогда не уйду от тебя.</div>
+        </div>
+    </div>
+
+    <script>
+        const reasons = [
+            "Красота", "Доброта", "Улыбка", "Глаза", "Голос", "Забота", "Тепло", "Нежность", "Юмор", "Ум",
+            "Терпение", "Харизма", "Страсть", "Верность", "Честность", "Поддержка", "Ласка", "Дружба", "Объятия", "Уважение",
+            "Искренность", "Интуиция", "Мягкость", "Радость", "Женственность", "Очарование", "Чувственность", "Вдохновение", "Душа", "Легкость",
+            "Креативность", "Надежность", "Уникальность", "Энергия", "Милота", "Чистота", "Оптимизм", "Привязанность", "Простота", "Мечтательность",
+            "Тайны", "Непредсказуемость", "Гармония", "Лояльность", "Аромат", "Чувства", "Уют", "Грация", "Мелодичность", "Теплота рук",
+            "Доверие", "Эмпатия", "Веселье", "Самоотдача", "Задор", "Элегантность", "Умиротворение", "Искусство", "Доброжелательность", "Талант",
+            "Великодушие", "Идеалы", "Душевность", "Трепет", "Спонтанность", "Открытость", "Взаимность", "Романтизм", "Эстетика", "Щедрость",
+            "Искусство говорить", "Трудолюбие", "Благородство", "Аура", "Хозяйственность", "Чувство юмора", "Великолепие", "Щедрость", "Бескорыстие", "Надежное плечо",
+            "Искренний смех", "Теплота души", "Звонкий смех", "Гибкость", "Храбрость", "Решительность", "Верные слова", "Чистое сердце", "Заботливый взгляд", "Уникальный стиль",
+            "Радость жизни", "Нежный голос", "Талант к слушанию", "Сила духа", "Поддержка в беде", "Романтика в мелочах", "Вдохновляющая улыбка", "Уникальное мышление", "Благодарность", "Сопереживание",
+            "Чистоплотность", "Солнечная энергия", "Очаровательный смех", "Теплый взгляд", "Мелодичный голос", "Искренние эмоции", "Глубокие мысли", "Привлекательная внешность", "Умение слушать", "Уверенность в себе",
+            "Верные действия", "Нежное прикосновение", "Радостное настроение", "Забота о мелочах", "Уникальная харизма", "Чувство такта", "Подлинная любовь", "Спокойствие в трудностях", "Лёгкость общения", "Внутренняя красота",
+            "Искренняя поддержка", "Умение вдохновлять", "Талант заботиться", "Верность в отношениях", "Энергия творчества", "Дружелюбный характер", "Очаровательный взгляд", "Грация движений", "Теплая улыбка", "Стремление к лучшему",
+            "Скрытая страсть", "Чистосердечность", "Привлекательный аромат", "Доверительные отношения", "Честность в словах", "Умение удивлять", "Забота о семье", "Позитивная энергия", "Сильный характер", "Ласковый смех",
+            "Интеллектуальная глубина", "Романтическая натура", "Преданность делу", "Зажигательная энергия", "Любовь к жизни", "Искренние комплименты", "Чувствительность к другим", "Эмоциональная искренность", "Умение радовать", "Гибкость характера",
+            "Неповторимая аурa", "Заботливые слова", "Нежные объятия", "Искреннее счастье", "Глубокий взгляд", "Щедрость души", "Гармония в отношениях", "Радость от простого", "Творческое мышление", "Умение мечтать",
+            "Светлая душа", "Энергия вдохновения", "Чувствительность к деталям", "Талант к созданию уюта", "Верные поступки", "Умение поддерживать разговор", "Забота о здоровье", "Радостное восприятие мира", "Яркая индивидуальность", "Умение любить",
+            "Неповторимый стиль", "Элегантный вкус", "Уважение к другим", "Тёплый голос", "Заботливый характер", "Сильное плечо рядом", "Спокойствие в кризисах", "Душевная щедрость", "Ласковый тон", "Радостные мелочи",
+            "Глубокая любовь", "Искренние мечты", "Надежная опора", "Теплота прикосновений", "Романтический настрой", "Уважение к пространству", "Забота о будущем", "Интуитивное понимание", "Ясный ум", "Сила чувств",
+            "Легкость в общении", "Нежные привычки", "Чувство стиля", "Оптимистичный настрой", "Уют в доме", "Глубокая мудрость", "Верность принципам", "Искренняя радость", "Любовь к деталям", "Ощущение счастья"
+        ];
+
+        const container = document.getElementById('reasonsBox');
+        reasons.forEach((text, index) => {
+            const item = document.createElement('div');
+            item.classList.add('reason-item');
+            item.innerHTML = `<span>${index + 1}.</span> ${text}`;
+            container.appendChild(item);
+        });
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-drop');
+            
+            const darkTypes = ['🖤', '♡', '🖤', '♡', '💋'];
+            heart.innerText = darkTypes[Math.floor(Math.random() * darkTypes.length)];
+            
+            if (heart.innerText === '💋') {
+                heart.style.filter = 'grayscale(1) brightness(0)';
+            }
+
+            heart.style.left = (Math.random() * 80 + 5) + "vw";
+            
+            const size = Math.random() * 14 + 12;
+            heart.style.fontSize = size + "px";
+            
+            heart.style.color = '#ffffff'; 
+            
+            const duration = Math.random() * 2.5 + 3;
+            heart.style.animationDuration = duration + "s";
+            
+            heart.style.opacity = Math.random() * 0.3 + 0.2;
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        setInterval(createHeart, 220);
+    </script>
+</body>
+</html>

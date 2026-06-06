@@ -1,0 +1,22 @@
+        body {
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a0010, #3d0026);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+            color: #fff;
+        }
+        .heart-drop {
+            position: absolute;
+            top: -30px;
+            color: rgba(255, 77, 136, 0.6);
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+            max-width: 30px;
+        }

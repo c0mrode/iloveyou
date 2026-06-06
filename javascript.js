@@ -1,0 +1,1 @@
+      heart.style.left = Math.random() * 95 + "vw";
